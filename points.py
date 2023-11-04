@@ -1,19 +1,22 @@
 # Getting Points from user mouse clicks using turtle
 import turtle
 points = []
-turtle.hideturtle()
-turtle.color("white")
+turtle.setworldcoordinates(0, 0, 400, 400)
+# turtle.setworldcoordinates(-200, -200, 200, 200)
+t = turtle.Turtle()
+t.speed("fastest")
+t.hideturtle()
+t.color("")
 def get_mouse_click_coor(x, y):
     points.append((x, y))
-    turtle.goto(x, y)
-    turtle.dot(5,"black")
+    t.setposition(x, y)
+    t.dot(5,"black")
 
-turtle.onscreenclick(get_mouse_click_coor)
-turtle.mainloop()
+t.screen.onclick(get_mouse_click_coor)
+t.screen.mainloop()
 
-
+# # Exporting Points to a csv
 # with open("points.csv","a") as f:
-#     # f.write("x,y\n")
 #     for x, y in points:
 #         f.write(f"{x},{y}\n")
 
@@ -21,14 +24,3 @@ turtle.mainloop()
 import pickle
 with open("points.pickle", "wb") as pl:
     pickle.dump(points, pl)
-
-# Clustering
-import matplotlib.pyplot as plt
-from numpy import array
-
-from sklearn.cluster import KMeans
-model=KMeans(n_clusters=4)
-model.fit(points)
-points = array(points)
-plt.scatter(*points.T, c=model.labels_)
-plt.show()
